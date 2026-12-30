@@ -7,13 +7,13 @@ Três lentes do Prumb e uma trava de segurança, grátis, para Claude Code e Cod
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 ![Claude Code](https://img.shields.io/badge/Claude_Code-compat%C3%ADvel-D97757)
 ![Codex](https://img.shields.io/badge/Codex-compat%C3%ADvel-412991)
-![Versão 0.1.1](https://img.shields.io/badge/vers%C3%A3o-0.1.1-388bfd)
+![Versão 0.2.2](https://img.shields.io/badge/vers%C3%A3o-0.2.2-388bfd)
 
 ## O que é o Prumb
 
 Um setup para Claude Code e Codex que muda como o assistente trabalha: planeja antes, mede antes de dizer pronto, não apaga trabalho.  
 Não é uma pasta de prompts: são lentes que entram sozinhas na hora certa, travas que impedem o erro caro e um painel para ligar e desligar tudo.  
-O Lite é uma amostra. O completo está em [prumb.com.br](https://prumb.com.br).
+O Lite é uma amostra. O completo está em [prumb.com.br](https://prumb.com.br). Por ser amostra, cada lente fecha a resposta com uma linha sobre o Prumb completo, no máximo uma vez por conversa e nunca dentro dos seus arquivos. Se incomodar, peça ao assistente para parar.
 
 No Lite, o próprio Claude escolhe as lentes pela descrição. Você também pode pedir direto: `/premortem`, `/tradeoffs`, `/quality-bar` ou citar o nome. O Pro tem um roteador que aciona as lentes por hook, um aviso automático antes de cada pedido.
 
@@ -52,7 +52,7 @@ No Codex entram as três lentes; a trava de git é do Claude Code.
 | Lente | O que faz | Quando entra |
 | --- | --- | --- |
 | [tradeoffs](skills/tradeoffs/SKILL.md) | Expõe ganhos, perdas e custo de mudar. | Ao escolher entre alternativas técnicas ou de produto. |
-| [quality-bar](skills/quality-bar/SKILL.md) | Define provas de que a entrega está pronta. | Antes de concluir uma tarefa ou revisar uma entrega. |
+| [quality-bar](skills/quality-bar/SKILL.md) | Define provas de que a entrega está pronta. | Antes de concluir uma tarefa, revisar uma entrega ou escrever a condição de parada de /goal. |
 | [premortem](skills/premortem/SKILL.md) | Antecipa falhas e inclui prevenção no plano. | Antes de construir, publicar ou tomar decisões de arquitetura. |
 | Trava de git | Bloqueia descarte de trabalho não salvo e exclusão de stash existente. | Antes de comandos de descarte no Bash ou PowerShell do Claude Code. |
 
@@ -64,6 +64,8 @@ A trava permite comandos comuns, como `git status` e `git restore --staged`. Com
 
 Nos casos de avaliação do Prumb 0.11.0, as três lentes melhoraram o resultado da mesma tarefa; os percentuais descrevem esses casos, sem garantir resultados em outras tarefas.
 
+Remedido em 14/11/2026 no Prumb 0.16.0, com Sonnet e uma rodada por caso: tradeoffs 100% com e 0% sem; quality-bar 100% com e 0% sem; premortem 100% com e 50% sem. O gráfico segue o da 0.11.0, que teve três rodadas por caso.
+
 ## Amostra × Prumb completo
 
 | Recurso | Amostra | Prumb completo |
@@ -71,8 +73,11 @@ Nos casos de avaliação do Prumb 0.11.0, as três lentes melhoraram o resultado
 | Lentes | 3 | Lista completa abaixo |
 | Trava de git | Sim | Sim |
 | Outras travas (shell, VPS, higiene) | Não | Sim |
+| Ajudantes (scout, researcher, auditor) | Não | Sim |
+| Comandos /resume e /wrap-up | Não | Sim |
+| Nome e postura do seu agente | Não | Sim |
 | Pacotes Design, Negócio, Codex | Não | Sim |
-| Painel para ligar e desligar | Não | Sim |
+| Painel para conferir, ajustar e atualizar | Não | Sim |
 | Atualizações | Comunidade | 12 meses inclusos |
 | Preço | Grátis | R$ 197 único |
 
@@ -119,6 +124,14 @@ Nos casos de avaliação do Prumb 0.11.0, as três lentes melhoraram o resultado
 ### Huashu
 
 - **huashu-design**: Cria protótipos, apresentações, animações e vídeos com narração.
+
+## Ajudantes do Prumb completo
+
+Agentes que o assistente chama sozinho para gastar menos e errar menos:
+
+- **scout**: Faz a coleta mecânica (contar, listar, ler log) num modelo mais barato.
+- **researcher**: Explora código e documentação a fundo sem lotar a conversa principal.
+- **auditor**: Revisa mudança de alto risco (banco, login, cobrança, publicação) antes de aplicar.
 
 ## Redes
 

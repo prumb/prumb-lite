@@ -16,8 +16,6 @@
 //   `git restore --staged` sozinho               · tira do índice, o arquivo continua lá
 //   `git stash`                                  · esconde, mas é recuperável com pop
 //   drop e clear são tratados à parte: só passam com a lista de stash vazia.
-//
-// Pro e Lite carregam este arquivo idêntico; só PREFIXO muda.
 
 import { execFileSync } from 'node:child_process';
 import { realpathSync } from 'node:fs';
